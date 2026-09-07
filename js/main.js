@@ -1,0 +1,239 @@
+/**
+ * ============================================================================
+ * Agency.io - Main Application Script
+ * Architecture: Modular initialization for Themes, Interactions, and GSAP
+ * ============================================================================
+ */
+
+(function () {
+    'use strict';
+
+    /**
+     * 1. Theme Manager (Dark / Light Mode)
+     */
+    function initTheme() {
+        const modeToggle = document.getElementById('mode-toggle');
+        const icon = modeToggle ? modeToggle.querySelector('i') : null;
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        // Apply persisted state on initial load
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            if (icon) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        if (!modeToggle) return;
+
+        modeToggle.addEventListener('click', () => {
+            const isCurrentlyDark = document.body.classList.toggle('dark-mode');
+
+            if (icon) {
+                icon.classList.remove('fa-moon', 'fa-sun');
+                icon.classList.add(isCurrentlyDark ? 'fa-sun' : 'fa-moon');
+            }
+
+            localStorage.setItem('darkMode', isCurrentlyDark);
+
+            // Notify Three.js scene and any other listeners
+            window.dispatchEvent(new CustomEvent('themeChanged', {
+                detail: { isDark: isCurrentlyDark }
+            }));
+        });
+    }
+
+    /**
+     * 2. Header & Sticky Scroll Controller
+     */
+    function initHeader() {
+        const header = document.getElementById('main-header');
+        const heroSection = document.querySelector('.hero-section');
+
+        if (!header) return;
+
+        // GSAP ScrollTrigger if present
+        if (typeof ScrollTrigger !== 'undefined' && heroSection) {
+            ScrollTrigger.create({
+                trigger: heroSection,
+                start: 'bottom 95px',
+                toggleActions: 'play none none reverse',
+                onEnter: () => header.classList.add('header-scrolled'),
+                onLeaveBack: () => header.classList.remove('header-scrolled'),
+            });
+        } else {
+            // Passive fallback scroll listener
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            }, { passive: true });
+        }
+    }
+
+    /**
+     * 3. Interactive Actions (CTA Smooth Scrolling & Newsletter)
+     */
+    function initInteractions() {
+        // CTA Buttons Smooth Scroll
+        document.querySelectorAll('[data-action]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const action = btn.getAttribute('data-action');
+                if (action === 'see-work') {
+                    const workSection = document.getElementById('work');
+                    if (workSection) {
+                        workSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                } else if (action === 'consultation' || action === 'book-call') {
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Newsletter Form Handler
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterInput = document.getElementById('newsletter-email');
+        const newsletterMessage = document.getElementById('newsletter-message');
+
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletterInput ? newsletterInput.value.trim() : '';
+                if (!email) return;
+
+                if (newsletterMessage) {
+                    newsletterMessage.textContent = '✦ Thank you for subscribing!';
+                    newsletterMessage.style.color = '#10b981';
+                }
+
+                if (newsletterInput) {
+                    newsletterInput.value = '';
+                }
+
+                setTimeout(() => {
+                    if (newsletterMessage) {
+                        newsletterMessage.textContent = '';
+                    }
+                }, 4000);
+            });
+        }
+    }
+
+    /**
+     * 4. GSAP Animations Controller
+     */
+    function initAnimations() {
+        if (typeof gsap === 'undefined') return;
+
+        if (typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+        }
+
+        // Safe helper to animate elements only if they exist
+        function safeAnimate(selector, props) {
+            if (document.querySelector(selector)) {
+                gsap.from(selector, props);
+            }
+        }
+
+        // Hero staggered entry
+        safeAnimate("[data-animation='fade-up-delay']", { duration: 0.6, y: 20, opacity: 0, delay: 0.3, ease: 'power2.out' });
+        safeAnimate("[data-animation='scale-in']", { duration: 1.0, scale: 0.95, opacity: 0, delay: 0.5, ease: 'power3.out' });
+        safeAnimate("[data-animation='fade-up-delay-2']", { duration: 0.6, y: 20, opacity: 0, delay: 0.8, ease: 'power2.out' });
+        safeAnimate("[data-animation='fade-up-delay-3']", { duration: 0.6, y: 20, opacity: 0, delay: 1.0, ease: 'power2.out' });
+        safeAnimate("[data-animation='fade-up']", { duration: 0.8, y: 30, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: "[data-animation='fade-up']", start: 'top 85%' } });
+
+        // Value proposition checkmark list
+        const checkIcons = gsap.utils.toArray('.check-icon');
+        if (checkIcons.length > 0) {
+            checkIcons.forEach((icon, i) => {
+                gsap.from(icon, {
+                    scrollTrigger: {
+                        trigger: icon,
+                        start: 'top 90%',
+                    },
+                    duration: 0.4,
+                    opacity: 0,
+                    x: -10,
+                    delay: i * 0.1,
+                    ease: 'power1.out',
+                });
+            });
+        }
+
+        // Interactive Bar Chart
+        const bars = gsap.utils.toArray('.bar');
+        if (bars.length > 0) {
+            bars.forEach(bar => {
+                gsap.to(bar, {
+                    scrollTrigger: {
+                        trigger: '.visual-graphic',
+                        start: 'top 80%',
+                        toggleActions: 'play none none none',
+                    },
+                    height: bar.getAttribute('data-height') || '60%',
+                    duration: 1.5,
+                    ease: 'elastic.out(1, 0.5)',
+                    delay: 0.2,
+                });
+            });
+        }
+
+        // Stage Cards
+        const stageCards = gsap.utils.toArray('.stage-card');
+        if (stageCards.length > 0) {
+            stageCards.forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                        once: true,
+                    },
+                    duration: 0.6,
+                    y: 30,
+                    opacity: 0,
+                    delay: i * 0.1,
+                    ease: 'power2.out',
+                });
+            });
+        }
+
+        // Process Timeline Connector Progress
+        const connector = document.getElementById('connector-fill');
+        if (connector && typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.create({
+                trigger: '.process-timeline',
+                start: 'top 70%',
+                end: 'bottom 30%',
+                scrub: 1,
+                onUpdate: self => {
+                    gsap.to(connector, {
+                        width: self.progress * 100 + '%',
+                        duration: 0.1,
+                    });
+                },
+            });
+        }
+    }
+
+    // Initialize all modules on DOM ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initHeader();
+            initInteractions();
+            initAnimations();
+        });
+    } else {
+        initTheme();
+        initHeader();
+        initInteractions();
+        initAnimations();
+    }
+})();

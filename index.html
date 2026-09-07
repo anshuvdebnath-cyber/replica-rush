@@ -4,729 +4,209 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agency.io - AI-Powered Reality</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
+    <!-- Favicon to avoid 404 console errors -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- External Libraries (GSAP & Three.js) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-    <style>
-        :root {
-            /* Light Mode Variables */
-            --color-primary: #8b5cf6; /* Violet-500 */
-            --color-secondary: #6366f1; /* Indigo-500 */
-            --color-text-dark: #1f2937; /* Gray-800 */
-            --color-text-light: #4b5563; /* Gray-600 */
-            --color-bg-light: #f9fafb; /* Gray-50 */
-            --color-bg-body: #ffffff; /* White */
-            --color-bg-dark: #111827; /* Gray-900 */
-            --color-border: #e5e7eb;
-            --color-logo: var(--color-primary);
-            --ai-gradient: linear-gradient(90deg, #9333ea, #6366f1, #8b5cf6); /* Violet to Indigo */
-            --hero-gradient: radial-gradient(circle at top center, rgba(139, 92, 246, 0.1), rgba(255, 255, 255, 0.98) 45%);
-            --navbar-bg: rgba(255, 255, 255, 1);
-            --transition-speed: 0.4s;
-            --body-bg-opacity: 0.98; 
-            --marquee-duration: 30s;
-        }
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 
-        /* Night Mode Variables */
-        .dark-mode {
-            --color-primary: #a78bfa; /* Violet-400 */
-            --color-secondary: #818cf8; /* Indigo-400 */
-            --color-text-dark: #f3f4f6; /* Gray-100 */
-            --color-text-light: #d1d5db; /* Gray-300 */
-            --color-bg-light: #1f2937; /* Gray-800 */
-            --color-bg-body: #0d1117; /* GitHub Dark BG */
-            --color-bg-dark: #0d1117;
-            --color-border: #374151;
-            --color-logo: var(--color-primary);
-            --ai-gradient: linear-gradient(90deg, #6c5ce7, #5c6cfa, #8b5cf6); /* Deep Blue/Purple Gradient */
-            --hero-gradient: radial-gradient(circle at top center, rgba(167, 139, 250, 0.1), rgba(13, 17, 23, 0.98) 45%);
-            --navbar-bg: rgba(13, 17, 23, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: color var(--transition-speed), background-color var(--transition-speed), border-color var(--transition-speed);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--color-text-dark);
-            line-height: 1.6;
-            background-color: var(--color-bg-body); 
-            scroll-behavior: smooth;
-        }
-
-        section {
-            padding: 80px 5%;
-            max-width: 1280px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-            background-color: var(--color-bg-body); 
-        }
-
-        .hero-section {
-            background: var(--hero-gradient);
-            overflow: hidden;
-            min-height: 600px; 
-            padding-top: 120px;
-        }
-
-        h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; }
-        h2 { font-size: 2.25rem; font-weight: 700; margin-bottom: 40px; color: var(--color-text-dark); }
-        h3 { font-size: 1.5rem; font-weight: 600; color: var(--color-text-dark); }
-
-        button {
-            padding: 14px 30px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all var(--transition-speed);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cta-primary {
-            background-color: var(--color-primary);
-            color: white;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
-        }
-        .cta-primary:hover {
-            background-color: var(--color-secondary);
-            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
-        }
-
-        .cta-secondary {
-            background: transparent;
-            color: var(--color-text-dark);
-            border: 1px solid var(--color-border);
-        }
-        .cta-secondary:hover {
-            border-color: var(--color-primary);
-            color: var(--color-primary);
-        }
-        
-        /* Navbar Styles */
-        .main-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            width: 100%;
-            margin: 0 auto;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background-color: transparent; 
-            backdrop-filter: none;
-            box-shadow: none;
-            transition: background-color 0.3s, box-shadow 0.3s;
-        }
-
-        /* Night Mode Toggle Button */
-        .mode-toggle {
-            background: none;
-            border: none;
-            color: var(--color-text-light);
-            cursor: pointer;
-            font-size: 1.2rem;
-            margin-left: 20px;
-            padding: 5px;
-        }
-
-        .mode-toggle:hover {
-            color: var(--color-primary);
-        }
-        
-        .main-header.header-scrolled {
-            background-color: var(--navbar-bg); 
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            backdrop-filter: blur(5px);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--color-logo);
-            display: flex;
-            align-items: center;
-        }
-
-        .logo-icon {
-            font-size: 1.8rem;
-            color: var(--color-secondary);
-            margin-right: 8px;
-            line-height: 1;
-        }
-
-        .main-header nav a {
-            margin-left: 30px;
-            color: var(--color-text-light);
-            font-weight: 500;
-            text-decoration: none;
-        }
-        .main-header nav a:hover {
-            color: var(--color-primary);
-        }
-
-        .cta-book-call {
-            background-color: var(--color-primary);
-            color: white;
-            padding: 10px 20px;
-        }
-
-        /* 3D Structure Styles (Increased Default Opacity) */
-        #neural-structure-container {
-            position: fixed; 
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1; 
-            pointer-events: none;
-            opacity: 0.9; 
-            background-color: transparent;
-        }
-
-        #hero-3d-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-            text-align: center;
-        }
-
-        .ai-text {
-            background: var(--ai-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero-section .subtext {
-            max-width: 700px;
-            margin: 0 auto 40px;
-            color: var(--color-text-light);
-        }
-        
-        /* Trusted By & Marquee Styles */
-        .trusted-by {
-            margin-top: 80px;
-            text-align: center; 
-        }
-
-        .trusted-by p {
-            font-size: 0.95rem; 
-            font-weight: 700; 
-            text-transform: uppercase;
-            color: var(--color-text-light);
-            opacity: 0.7;
-            margin-bottom: 25px; 
-        }
-
-        .marquee-wrapper {
-            overflow: hidden;
-            white-space: nowrap;
-            width: 100%;
-        }
-
-        .logo-scroll-container {
-            display: inline-flex;
-            gap: 50px;
-            opacity: 0.7;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--color-text-light);
-            animation: marquee var(--marquee-duration) linear infinite;
-            padding-right: 50px; 
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } 
-        }
-        
-        /* Stage Card Base & SIMPLE Hover Effect */
-        .stage-cards-container {
-            display: flex;
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .stage-card {
-            flex: 1;
-            padding: 40px;
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            background-color: var(--color-bg-light);
-            transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed); 
-        }
-
-        .stage-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.2), 0 0 0 1px var(--color-primary); 
-            border-color: var(--color-primary);
-        }
-        
-        .stage-card h3 {
-            color: var(--color-text-dark);
-        }
-
-        .stage-card .card-icon {
-            font-size: 1.8rem;
-            margin-right: 10px;
-            color: var(--color-primary);
-        }
-
-        /* Value Prop and Bar Graph styles */
-        .value-prop-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 60px;
-            padding: 100px 5%;
-        }
-        .value-prop-section .content {
-            flex: 1;
-            max-width: 50%;
-        }
-        .value-prop-section ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 20px;
-        }
-        .value-prop-section li {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            color: var(--color-text-light);
-        }
-        .check-icon {
-            color: #10b981; /* Emerald Green */
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .visual-graphic {
-            flex: 1;
-            max-width: 400px;
-            height: 250px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-        }
-
-        .bar-graph-placeholder {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            gap: 15px;
-            align-items: flex-end;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--color-border);
-        }
-
-        .bar {
-            width: 100%;
-            background: linear-gradient(to top, var(--color-primary), var(--color-secondary));
-            border-radius: 4px 4px 0 0;
-            height: 0; 
-            min-width: 50px;
-        }
-
-        /* Process Timeline styles */
-        .process-timeline {
-            display: flex;
-            justify-content: space-between;
-            position: relative;
-            margin-top: 80px;
-            padding-top: 40px;
-        }
-
-        .timeline-connector {
-            position: absolute;
-            top: 52px; 
-            left: 0;
-            right: 0;
-            height: 2px;
-            background-color: var(--color-border);
-            z-index: 5;
-        }
-
-        .timeline-connector-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--ai-gradient);
-        }
-
-        .timeline-step {
-            flex: 1;
-            position: relative;
-            text-align: center;
-            padding: 0 10px;
-            z-index: 10; 
-        }
-
-        .step-number-wrapper {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: var(--color-primary);
-            color: white;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            border: 3px solid var(--color-bg-body); 
-            position: relative; 
-            top: -24px;
-        }
-
-        .step-card {
-            background-color: var(--color-bg-light);
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid var(--color-border);
-            text-align: left;
-            min-height: 200px;
-            /* REMOVED: opacity: 0; to ensure visibility */
-            /* Added transition for subtle default animation */
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        /* Optional: Add a subtle hover to the step cards too */
-        .step-card:hover {
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            transform: translateY(-2px);
-        }
-
-
-        .step-icon-box {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            line-height: 1;
-        }
-
-        /* Comparison Table styles */
-        .comparison-table {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            overflow: hidden;
-            margin-top: 40px;
-        }
-
-        .table-header, .table-cell {
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--color-border);
-            text-align: center;
-            font-size: 0.95rem;
-        }
-        
-        .table-cell.criteria {
-            text-align: left;
-            font-weight: 500;
-        }
-
-        .table-header {
-            background-color: var(--color-bg-light);
-            font-weight: 700;
-            color: var(--color-text-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .table-header:first-child {
-            text-align: left;
-        }
-
-        .table-header:last-child {
-            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-            color: white;
-        }
-
-        .table-cell:nth-child(4n) {
-            background-color: var(--color-bg-light);
-        }
-
-        .table-cell:last-child {
-            background-color: var(--color-primary);
-            color: white;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .highlight-text {
-            /* Initial state for GSAP */
-            opacity: 0;
-            display: block; 
-        }
-
-        /* Footer Styles */
-        .main-footer {
-            background-color: var(--color-bg-dark);
-            color: var(--color-text-light);
-            padding: 80px 5%;
-            z-index: 10; 
-        }
-
-        .footer-cta {
-            text-align: center;
-            padding-bottom: 40px;
-            margin-bottom: 40px;
-            border-bottom: 1px solid var(--color-border);
-        }
-        
-        .footer-cta h2 {
-            color: white;
-            font-size: 2rem;
-        }
-        
-        .footer-cta p {
-            margin: 15px 0 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .footer-col {
-            min-width: 150px;
-        }
-
-        .footer-col.company {
-            min-width: 30%;
-        }
-
-        .footer-col h4 {
-            color: var(--color-text-dark); 
-            margin-bottom: 20px;
-        }
-
-        .footer-col a, .footer-col p {
-            display: block;
-            color: var(--color-text-light);
-            text-decoration: none; 
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-        
-        .footer-col a:hover {
-            color: var(--color-primary);
-        }
-
-        .newsletter-form {
-            display: flex;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .newsletter-form input {
-            padding: 10px 15px;
-            border: none;
-            flex-grow: 1;
-            background-color: var(--color-bg-dark);
-            color: var(--color-text-light);
-        }
-
-        .newsletter-form button {
-            background-color: var(--color-primary);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 0;
-            flex-shrink: 0;
-        }
-    </style>
+    <!-- Modular Application Scripts -->
+    <script src="js/main.js" defer></script>
+    <script src="js/three-scene.js" defer></script>
 </head>
 <body>
 
+    <!-- 3D Background Canvas -->
     <div id="neural-structure-container">
         <canvas id="hero-3d-background"></canvas>
     </div>
 
+    <!-- Main Navigation Header -->
     <header class="main-header" id="main-header">
         <div class="logo">
             <span class="logo-icon">✨</span>Agency.io
         </div>
-        <nav>
+        
+        <nav class="header-nav">
             <a href="#services">Services</a>
             <a href="#process">Process</a>
             <a href="#work">Work</a>
             <a href="#pricing">Pricing</a>
         </nav>
-        <div style="display: flex; align-items: center;">
+        
+        <div class="header-actions">
             <button id="mode-toggle" class="mode-toggle" aria-label="Toggle dark mode">
                 <i class="fas fa-moon"></i>
             </button>
-            <button class="cta-book-call cta-primary">Book Call</button>
+            <button class="cta-book-call cta-primary" data-action="book-call">Book Call</button>
         </div>
     </header>
 
-    <section class="hero-section">
-        <div class="hero-content">
-            <p class="status" data-animation="fade-up-delay">✦ Accepting new projects for Q1</p>
-            <h1 data-animation="scale-in">Turn your expertise into <span class="ai-text">AI-powered Reality</span></h1>
-            <p class="subtext" data-animation="fade-up-delay-2">We help ambitious brands and startups design, build, and scale world-class digital products with a focus on comprehensive design and robust engineering.</p>
-            <div class="hero-actions" data-animation="fade-up-delay-3">
-                <button class="cta-start-project cta-primary">Book Consultation <span class="arrow">→</span></button>
-                <button class="cta-watch-reel cta-secondary">▶ See Our Work</button>
-            </div>
-            
-            <div class="trusted-by">
-                <p>TRUSTED BY INNOVATIVE TEAMS</p>
-                <div class="marquee-wrapper">
-                    <div class="logo-scroll-container" data-animation="fade-in-scroll">
-                        <span>Company A</span>
-                        <span>Startup B</span>
-                        <span>Enterprise C</span>
-                        <span>Tech D</span>
-                        <span>Global E</span>
-                        
-                        <span>Company A</span>
-                        <span>Startup B</span>
-                        <span>Enterprise C</span>
-                        <span>Tech D</span>
-                        <span>Global E</span>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="status" data-animation="fade-up-delay">✦ Accepting new projects for Q1</p>
+                <h1 data-animation="scale-in">Turn your expertise into <span class="ai-text">AI-powered Reality</span></h1>
+                <p class="subtext" data-animation="fade-up-delay-2">We help ambitious brands and startups design, build, and scale world-class digital products with a focus on comprehensive design and robust engineering.</p>
+                
+                <div class="hero-actions" data-animation="fade-up-delay-3">
+                    <button class="cta-start-project cta-primary" data-action="consultation">Book Consultation <span class="arrow">→</span></button>
+                    <button class="cta-watch-reel cta-secondary" data-action="see-work">▶ See Our Work</button>
+                </div>
+                
+                <div class="trusted-by">
+                    <p>Trusted by innovative teams</p>
+                    <div class="marquee-wrapper">
+                        <div class="logo-scroll-container">
+                            <span>Company A</span>
+                            <span>Startup B</span>
+                            <span>Enterprise C</span>
+                            <span>Tech D</span>
+                            <span>Global E</span>
+                            <span>Company A</span>
+                            <span>Startup B</span>
+                            <span>Enterprise C</span>
+                            <span>Tech D</span>
+                            <span>Global E</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="value-prop-section">
-        <div class="content" data-animation="fade-up">
-            <h2 class="legacy-h2">Stop wrestling with <br>legacy codebases</h2>
-            <p>Our modern approach allows you to bypass technical debt and focus on what matters: delivering value to your customers. We handle the complexity so you don't have to.</p>
-            <ul>
-                <li><span class="icon check-icon">✓</span> Reduce development time by 50%</li>
-                <li><span class="icon check-icon">✓</span> Pixel-perfect implementation</li>
-                <li><span class="icon check-icon">✓</span> Enterprise-grade security</li>
-                <li><span class="icon check-icon">✓</span> Scalable architecture default</li>
-            </ul>
-        </div>
-        <div class="visual-graphic" data-animation="build-bars">
-            <div class="bar-graph-placeholder">
-                <div class="bar" style="height: 0%;" data-height="90%"></div>
-                <div class="bar" style="height: 0%;" data-height="70%"></div>
-                <div class="bar" style="height: 0%;" data-height="85%"></div>
-                <div class="bar" style="height: 0%;" data-height="60%"></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="tailored-stages-section">
-        <h2>Tailored for every stage</h2>
-        <div class="stage-cards-container">
-            <div class="stage-card startup-card">
-                <h3 ><span class="card-icon">⚡</span> Startups</h3>
-                <p>Move fast and break nothing. Get your MVP to market in record time with our rapid deployment pipelines.</p>
-            </div>
-            <div class="stage-card enterprise-card">
-                <h3 ><span class="card-icon">🏢</span> Enterprises</h3>
-                <p>Robust, compliant, and scalable. We build systems that can handle millions of users from day one.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="process" class="process-section">
-        <h2>How we work</h2>
-        <div class="process-timeline">
-            <div class="timeline-connector">
-                <div class="timeline-connector-fill" id="connector-fill"></div>
+        <!-- Value Proposition Section -->
+        <section id="work" class="value-prop-section">
+            <div class="content" data-animation="fade-up">
+                <h2>Stop wrestling with <br>legacy codebases</h2>
+                <p>Our modern approach allows you to bypass technical debt and focus on what matters: delivering value to your customers. We handle the complexity so you don't have to.</p>
+                <ul>
+                    <li><span class="icon check-icon">✓</span> Reduce development time by 50%</li>
+                    <li><span class="icon check-icon">✓</span> Pixel-perfect implementation</li>
+                    <li><span class="icon check-icon">✓</span> Enterprise-grade security</li>
+                    <li><span class="icon check-icon">✓</span> Scalable architecture default</li>
+                </ul>
             </div>
             
-            <div class="timeline-step step-01" data-step="0">
-                <div class="step-number-wrapper">01</div>
-                <div class="step-card">
-                    <div class="step-icon-box">💡</div>
-                    <h4>Strategy</h4>
-                    <p>We work with you to map out the perfect solution, defining the scope, architecture, and technical roadmap.</p>
+            <div class="visual-graphic">
+                <div class="bar-graph-placeholder">
+                    <div class="bar" data-height="90%"></div>
+                    <div class="bar" data-height="70%"></div>
+                    <div class="bar" data-height="85%"></div>
+                    <div class="bar" data-height="60%"></div>
                 </div>
             </div>
-            <div class="timeline-step step-02" data-step="1">
-                <div class="step-number-wrapper">02</div>
-                <div class="step-card">
-                    <div class="step-icon-box">🎨</div>
-                    <h4>Design</h4>
-                    <p>Our UI/UX experts craft stunning, user-centric interfaces, focusing on accessibility, conversion, and fast iteration.</p>
+        </section>
+
+        <!-- Tailored Stages / Services Section -->
+        <section id="services" class="tailored-stages-section">
+            <h2>Tailored for every stage</h2>
+            <div class="stage-cards-container">
+                <div class="stage-card startup-card">
+                    <h3><span class="card-icon">⚡</span> Startups</h3>
+                    <p>Move fast and break nothing. Get your MVP to market in record time with our rapid deployment pipelines.</p>
+                </div>
+                <div class="stage-card enterprise-card">
+                    <h3><span class="card-icon">🏢</span> Enterprises</h3>
+                    <p>Robust, compliant, and scalable. We build systems that can handle millions of users from day one.</p>
                 </div>
             </div>
-            <div class="timeline-step step-03" data-step="2">
-                <div class="step-number-wrapper">03</div>
-                <div class="step-card">
-                    <div class="step-icon-box">🛠️</div>
-                    <h4>Build</h4>
-                    <p>We develop your product using modern tech stacks, employing CI/CD for reliable releases, ensuring performance and scalability.</p>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="process-section">
+            <h2>How we work</h2>
+            <div class="process-timeline">
+                <div class="timeline-connector">
+                    <div class="timeline-connector-fill" id="connector-fill"></div>
+                </div>
+                
+                <div class="timeline-step step-01">
+                    <div class="step-number-wrapper">01</div>
+                    <div class="step-card">
+                        <div class="step-icon-box">💡</div>
+                        <h4>Strategy</h4>
+                        <p>We work with you to map out the perfect solution, defining the scope, architecture, and technical roadmap.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step step-02">
+                    <div class="step-number-wrapper">02</div>
+                    <div class="step-card">
+                        <div class="step-icon-box">🎨</div>
+                        <h4>Design</h4>
+                        <p>Our UI/UX experts craft stunning, user-centric interfaces, focusing on accessibility, conversion, and fast iteration.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step step-03">
+                    <div class="step-number-wrapper">03</div>
+                    <div class="step-card">
+                        <div class="step-icon-box">🛠️</div>
+                        <h4>Build</h4>
+                        <p>We develop your product using modern tech stacks, employing CI/CD for reliable releases, ensuring performance and scalability.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="comparison-section">
-        <h2>Why choose us?</h2>
-        <div class="comparison-table">
-            <div class="table-header criteria">CRITERIA</div>
-            <div class="table-header">Agencies</div>
-            <div class="table-header">Freelancers</div>
-            <div class="table-header col-agency-io">Agency.io</div>
+        <!-- Comparison / Pricing Section -->
+        <section id="pricing" class="comparison-section">
+            <h2>Why choose us?</h2>
+            <div class="table-responsive">
+                <div class="comparison-table">
+                    <div class="table-header criteria">Criteria</div>
+                    <div class="table-header">Agencies</div>
+                    <div class="table-header">Freelancers</div>
+                    <div class="table-header col-agency-io">Agency.io</div>
 
-            <div class="table-cell criteria">Delivery Speed</div>
-            <div class="table-cell">Slow</div>
-            <div class="table-cell">Variable</div>
-            <div class="table-cell col-agency-io"><span class="highlight-text">Rapid & Audited</span></div>
+                    <div class="table-cell criteria">Delivery Speed</div>
+                    <div class="table-cell">Slow</div>
+                    <div class="table-cell">Variable</div>
+                    <div class="table-cell col-agency-io"><span class="highlight-text">Rapid & Audited</span></div>
 
-            <div class="table-cell criteria">Design</div>
-            <div class="table-cell">Outsourced</div>
-            <div class="table-cell">Limited</div>
-            <div class="table-cell col-agency-io"><span class="highlight-text">In-house Expert Choice</span></div>
+                    <div class="table-cell criteria">Design</div>
+                    <div class="table-cell">Outsourced</div>
+                    <div class="table-cell">Limited</div>
+                    <div class="table-cell col-agency-io"><span class="highlight-text">In-house Expert Choice</span></div>
 
-            <div class="table-cell criteria">Scalability</div>
-            <div class="table-cell">Often Overlooked</div>
-            <div class="table-cell">Rarely Priority</div>
-            <div class="table-cell col-agency-io"><span class="highlight-text">Built-in Foundation</span></div>
-        </div>
-    </section>
+                    <div class="table-cell criteria">Scalability</div>
+                    <div class="table-cell">Often Overlooked</div>
+                    <div class="table-cell">Rarely Priority</div>
+                    <div class="table-cell col-agency-io"><span class="highlight-text">Built-in Foundation</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <footer class="main-footer">
+    <!-- Footer -->
+    <footer class="main-footer" id="contact">
         <div class="footer-cta">
             <h2>Ready to build the future?</h2>
             <p>Join hundreds of founders and enterprise leaders who trust us with their digital transformation.</p>
-            <button class="cta-consultation cta-primary">Book your consultation</button>
+            <button class="cta-consultation cta-primary" data-action="consultation">Book your consultation</button>
         </div>
         
         <div class="footer-links">
             <div class="footer-col company">
                 <h4>Agency.io</h4>
-                <p style="font-size:0.8rem; margin-top:5px;">Crafting digital experiences with precision and passion. Based in San Francisco, working globally.</p>
+                <p class="company-desc">Crafting digital experiences with precision and passion. Based in San Francisco, working globally.</p>
             </div>
             <div class="footer-col about">
                 <h4>Company</h4>
-                <a href="#">Company</a>
+                <a href="#">About Us</a>
                 <a href="#">Careers</a>
                 <a href="#">Blog</a>
             </div>
@@ -738,308 +218,19 @@
             </div>
             <div class="footer-col stay-included">
                 <h4>Stay Included</h4>
-                <p style="margin-bottom:10px; font-size:0.95rem;">Subscribe to our newsletter for the latest design trends.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Enter your email" required>
-                    <button type="submit">→</button>
+                <p class="newsletter-desc">Subscribe to our newsletter for the latest design trends.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required autocomplete="email">
+                    <button type="submit" aria-label="Subscribe">→</button>
                 </form>
+                <div class="newsletter-message" id="newsletter-message" aria-live="polite"></div>
             </div>
         </div>
-        <p style="text-align:center; font-size:0.8rem; margin-top:60px; color:#6b7280;">© 2024 Agency.io. All rights reserved.</p>
+        
+        <div class="footer-bottom">
+            <p>© 2024 Agency.io. All rights reserved.</p>
+        </div>
     </footer>
 
-    <script>
-        
-        document.addEventListener('DOMContentLoaded', () => {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // --- Night Mode Toggle Functionality ---
-            const modeToggle = document.getElementById('mode-toggle');
-            const icon = modeToggle.querySelector('i');
-            
-            const isDarkMode = localStorage.getItem('darkMode') === 'true';
-            
-            if (isDarkMode) {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-
-            modeToggle.addEventListener('click', () => {
-                const body = document.body;
-                const isCurrentlyDark = body.classList.toggle('dark-mode');
-                
-                if (isCurrentlyDark) {
-                    icon.classList.remove('fa-moon');
-                    icon.classList.add('fa-sun');
-                } else {
-                    icon.classList.remove('fa-sun');
-                    icon.classList.add('fa-moon');
-                }
-
-                localStorage.setItem('darkMode', isCurrentlyDark);
-            });
-            // ------------------------------------
-
-            // --- Navbar Color Change on Scroll ---
-            const header = document.getElementById('main-header');
-            const heroSection = document.querySelector('.hero-section');
-
-            ScrollTrigger.create({
-                trigger: heroSection,
-                start: "bottom 95px", 
-                toggleActions: "play none none reverse",
-                onEnter: () => header.classList.add('header-scrolled'),
-                onLeaveBack: () => header.classList.remove('header-scrolled'),
-            });
-            // ------------------------------------
-
-
-            const startProjectBtn = document.querySelector('.cta-start-project');
-            if (startProjectBtn) {
-                startProjectBtn.innerHTML = startProjectBtn.innerHTML.replace('→', `<span class="arrow">→</span>`);
-            }
-
-            // --- GSAP Animations (Hero, Value Prop, Cards) ---
-            gsap.from("[data-animation='fade-up-delay']", { duration: 0.6, y: 20, opacity: 0, delay: 0.3, ease: "power2.out" });
-            gsap.from("[data-animation='scale-in']", { duration: 1.0, scale: 0.95, opacity: 0, delay: 0.5, ease: "power3.out" });
-            gsap.from("[data-animation='fade-up-delay-2']", { duration: 0.6, y: 20, opacity: 0, delay: 0.8, ease: "power2.out" });
-            gsap.from("[data-animation='fade-up-delay-3']", { duration: 0.6, y: 20, opacity: 0, delay: 1.0, ease: "power2.out" });
-            
-            gsap.utils.toArray(".check-icon").forEach((icon, i) => {
-                gsap.from(icon, {
-                    scrollTrigger: {
-                        trigger: icon,
-                        start: "top 90%",
-                    },
-                    duration: 0.4,
-                    opacity: 0,
-                    x: -10,
-                    delay: i * 0.1,
-                    ease: "power1.out"
-                });
-            });
-
-            gsap.utils.toArray(".bar").forEach(bar => {
-                gsap.to(bar, {
-                    scrollTrigger: {
-                        trigger: ".visual-graphic",
-                        start: "top 80%",
-                        toggleActions: "play none none none"
-                    },
-                    height: bar.getAttribute('data-height'),
-                    duration: 1.5,
-                    ease: "elastic.out(1, 0.5)",
-                    delay: 0.2
-                });
-            });
-
-            // Card Animation (Simple initial fade-in, no complex popup)
-            gsap.utils.toArray(".stage-card").forEach((card, i) => {
-                gsap.from(card, { 
-                    scrollTrigger: {
-                        trigger: card,
-                        start: "top 90%",
-                        once: true, 
-                    },
-                    duration: 0.6, 
-                    y: 30, 
-                    opacity: 0, 
-                    delay: i * 0.1,
-                    ease: "power2.out"
-                });
-            });
-            // ----------------------------------------------------
-
-
-            // --- Process Timeline Fix: Connector Animation Remains ---
-            const steps = document.querySelectorAll(".timeline-step");
-            const connector = document.getElementById("connector-fill");
-
-            ScrollTrigger.create({
-                trigger: ".process-timeline",
-                start: "top 70%",
-                end: "bottom 30%",
-                scrub: 1,
-                onUpdate: (self) => {
-                    gsap.to(connector, {
-                        width: self.progress * 100 + "%",
-                        duration: 0.1
-                    });
-                },
-            });
-            
-            // REMOVED step-card GSAP fade-in. Content is now visible by default.
-
-            gsap.utils.toArray(".highlight-text").forEach((text, i) => {
-                gsap.fromTo(text, 
-                    { x: -10, opacity: 0 }, 
-                    {
-                        x: 0, 
-                        opacity: 1, 
-                        duration: 0.6, 
-                        delay: i * 0.1,
-                        scrollTrigger: {
-                            trigger: text,
-                            start: "top 90%",
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            });
-        });
-
-
-        /* ---------------------------------
-            3D Neural Network Structure
-        ---------------------------------- */
-
-        let scene, camera, renderer, nodes, edges;
-        let mouseX = 0, mouseY = 0;
-        const autoRotateSpeed = 0.0005;
-
-        function initThreeJS() {
-            const container = document.getElementById('hero-3d-background');
-            const width = container.clientWidth;
-            const height = container.clientHeight;
-
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(75, width / height, 1, 1000);
-            camera.position.z = 200;
-
-            renderer = new THREE.WebGLRenderer({ canvas: container, alpha: true, antialias: true });
-            renderer.setSize(width, height);
-            renderer.setClearColor(0x000000, 0);
-
-            // --- Neural Network Setup ---
-            const nodeCount = 80;
-            const nodePositions = [];
-            nodes = new THREE.Group();
-            edges = new THREE.Group();
-            
-            const createMaterials = () => {
-                const isDarkMode = document.body.classList.contains('dark-mode');
-                const nodeColor = isDarkMode ? 0xa78bfa : 0x8b5cf6; 
-                const lineColor = isDarkMode ? 0x818cf8 : 0xbb9af9; 
-                
-                const nodeMaterial = new THREE.MeshBasicMaterial({ color: nodeColor });
-                const lineMaterial = new THREE.LineBasicMaterial({
-                    color: lineColor, 
-                    transparent: true,
-                    opacity: 0.7 
-                });
-                return { nodeMaterial, lineMaterial };
-            };
-            
-            const initialMaterials = createMaterials();
-
-            for (let i = 0; i < nodeCount; i++) {
-                const x = Math.random() * 400 - 200;
-                const y = Math.random() * 400 - 200;
-                const z = Math.random() * 400 - 200;
-                nodePositions.push(new THREE.Vector3(x, y, z));
-
-                const nodeGeometry = new THREE.SphereGeometry(3.0, 8, 8); 
-                const nodeMesh = new THREE.Mesh(nodeGeometry, initialMaterials.nodeMaterial.clone());
-                nodeMesh.position.set(x, y, z);
-                nodeMesh.userData.originalPosition = nodeMesh.position.clone();
-                nodes.add(nodeMesh);
-            }
-
-            const maxConnections = 2;
-            const connectionDistance = 80; 
-
-            for (let i = 0; i < nodeCount; i++) {
-                let connections = 0;
-                for (let j = i + 1; j < nodeCount && connections < maxConnections; j++) {
-                    const distance = nodePositions[i].distanceTo(nodePositions[j]);
-                    
-                    if (distance < connectionDistance) {
-                        const lineGeometry = new THREE.BufferGeometry().setFromPoints([nodePositions[i], nodePositions[j]]);
-                        const line = new THREE.Line(lineGeometry, initialMaterials.lineMaterial.clone());
-                        edges.add(line);
-                        connections++;
-                    }
-                }
-            }
-
-            scene.add(nodes);
-            scene.add(edges);
-            
-            setupScrollAnimation(); 
-
-            window.addEventListener('resize', onWindowResize, false);
-            document.addEventListener('mousemove', onDocumentMouseMove, false);
-
-            // Event listener to update colors on mode change
-            document.getElementById('mode-toggle').addEventListener('click', () => {
-                const { nodeMaterial: newNodeMat, lineMaterial: newLineMat } = createMaterials();
-                
-                // Update Node Colors
-                nodes.children.forEach(node => {
-                    node.material.color.set(newNodeMat.color);
-                });
-
-                // Update Line Colors
-                edges.children.forEach(line => {
-                    line.material.color.set(newLineMat.color);
-                });
-            });
-
-
-            animate();
-        }
-
-        function setupScrollAnimation() {
-            gsap.to("#neural-structure-container", {
-                scrollTrigger: {
-                    trigger: ".hero-section",
-                    start: "bottom 80%",
-                    end: "bottom 10%", 
-                    scrub: true,
-                },
-                opacity: 0.1, 
-                scale: 0.8, 
-                duration: 1,
-            });
-        }
-
-        function onWindowResize() {
-            const container = document.getElementById('hero-3d-background');
-            const width = container.clientWidth;
-            const height = container.clientHeight;
-
-            camera.aspect = width / height;
-            camera.updateProjectionMatrix();
-            renderer.setSize(width, height);
-        }
-
-        function onDocumentMouseMove(event) {
-            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-        }
-        
-        function animate(time) {
-            requestAnimationFrame(animate);
-
-            nodes.rotation.y += autoRotateSpeed;
-            edges.rotation.y += autoRotateSpeed;
-
-            nodes.rotation.x += (mouseY * 0.1 - nodes.rotation.x) * 0.05;
-            nodes.rotation.y += (mouseX * 0.1 - nodes.rotation.y) * 0.05;
-            edges.rotation.x = nodes.rotation.x;
-            edges.rotation.y = nodes.rotation.y;
-
-            // Subtle movement/pulsing for nodes (simulating AI activity)
-            nodes.children.forEach((node, i) => {
-                const scale = 1 + Math.sin(time * 0.005 + i * 0.5) * 0.2;
-                node.scale.set(scale, scale, scale);
-            });
-
-            renderer.render(scene, camera);
-        }
-
-        window.onload = initThreeJS;
-    </script>
 </body>
 </html>
