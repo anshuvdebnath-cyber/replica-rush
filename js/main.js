@@ -75,23 +75,51 @@
     }
 
     /**
-     * 3. Interactive Actions (CTA Smooth Scrolling & Newsletter)
+     * 3. Interactive Actions (Navigation Smooth Scrolling & Newsletter)
      */
     function initInteractions() {
-        // CTA Buttons Smooth Scroll
+        const header = document.getElementById('main-header');
+
+        function scrollToTarget(targetSelector) {
+            if (!targetSelector) return;
+            if (targetSelector === '#' || targetSelector === '#top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const targetEl = document.querySelector(targetSelector);
+            if (targetEl) {
+                const headerHeight = header ? header.offsetHeight : 80;
+                const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+                window.scrollTo({
+                    top: Math.max(0, targetY),
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Handle in-page anchor links (header nav, logo, etc.)
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetId = link.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    e.preventDefault();
+                    scrollToTarget(targetId);
+                    history.pushState(null, null, targetId);
+                } else if (targetId === '#') {
+                    e.preventDefault();
+                    scrollToTarget('#');
+                }
+            });
+        });
+
+        // Handle CTA action buttons
         document.querySelectorAll('[data-action]').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const action = btn.getAttribute('data-action');
                 if (action === 'see-work') {
-                    const workSection = document.getElementById('work');
-                    if (workSection) {
-                        workSection.scrollIntoView({ behavior: 'smooth' });
-                    }
-                } else if (action === 'consultation' || action === 'book-call') {
-                    const contactSection = document.getElementById('contact');
-                    if (contactSection) {
-                        contactSection.scrollIntoView({ behavior: 'smooth' });
-                    }
+                    scrollToTarget('#work');
+                } else if (action === 'sign-up' || action === 'book-call' || action === 'consultation') {
+                    scrollToTarget('#contact');
                 }
             });
         });

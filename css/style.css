@@ -55,6 +55,7 @@ body, header, section, footer, .stage-card, .step-card, button, a, input {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -72,6 +73,10 @@ section {
     position: relative;
     z-index: 10;
     background-color: var(--color-bg-body); 
+}
+
+section[id], footer[id] {
+    scroll-margin-top: 100px;
 }
 
 /* ==========================================================================
@@ -226,6 +231,7 @@ button {
 .header-actions {
     display: flex;
     align-items: center;
+    gap: 24px;
 }
 
 .mode-toggle {
@@ -233,23 +239,31 @@ button {
     border: none;
     color: var(--color-text-light);
     cursor: pointer;
-    font-size: 1.2rem;
-    margin-left: 20px;
-    margin-right: 15px;
-    padding: 5px;
+    font-size: 1.25rem;
+    padding: 8px;
+    margin: 0;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: color var(--transition-speed), background-color var(--transition-speed), transform 0.2s ease;
 }
 
 .mode-toggle:hover {
     color: var(--color-primary);
+    background-color: var(--color-bg-light);
+    transform: scale(1.08);
 }
 
-.cta-book-call {
+.cta-signup, .cta-book-call {
     background-color: var(--color-primary);
-    color: white;
-    padding: 10px 20px;
+    color: #ffffff;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 /* ==========================================================================

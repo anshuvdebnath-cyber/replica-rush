@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agency.io - AI-Powered Reality</title>
     
-    <!-- Favicon to avoid 404 console errors -->
+    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
 
     <!-- Google Fonts & Font Awesome Icons -->
@@ -35,22 +35,22 @@
 
     <!-- Main Navigation Header -->
     <header class="main-header" id="main-header">
-        <div class="logo">
+        <a href="#" class="logo" aria-label="Agency.io Home">
             <span class="logo-icon">✨</span>Agency.io
-        </div>
+        </a>
         
         <nav class="header-nav">
             <a href="#services">Services</a>
-            <a href="#process">Process</a>
             <a href="#work">Work</a>
+            <a href="#process">Process</a>
             <a href="#pricing">Pricing</a>
         </nav>
         
         <div class="header-actions">
-            <button id="mode-toggle" class="mode-toggle" aria-label="Toggle dark mode">
+            <button id="mode-toggle" class="mode-toggle" aria-label="Toggle dark mode" title="Toggle Light/Dark Theme">
                 <i class="fas fa-moon"></i>
             </button>
-            <button class="cta-book-call cta-primary" data-action="book-call">Book Call</button>
+            <button class="cta-signup cta-book-call cta-primary" data-action="sign-up">Sign Up</button>
         </div>
     </header>
 
@@ -87,8 +87,8 @@
             </div>
         </section>
 
-        <!-- Value Proposition Section -->
-        <section id="work" class="value-prop-section">
+        <!-- Services Section (Value Proposition) -->
+        <section id="services" class="value-prop-section">
             <div class="content" data-animation="fade-up">
                 <h2>Stop wrestling with <br>legacy codebases</h2>
                 <p>Our modern approach allows you to bypass technical debt and focus on what matters: delivering value to your customers. We handle the complexity so you don't have to.</p>
@@ -110,8 +110,8 @@
             </div>
         </section>
 
-        <!-- Tailored Stages / Services Section -->
-        <section id="services" class="tailored-stages-section">
+        <!-- Work / Stage Solutions Section -->
+        <section id="work" class="tailored-stages-section">
             <h2>Tailored for every stage</h2>
             <div class="stage-cards-container">
                 <div class="stage-card startup-card">
@@ -162,7 +162,7 @@
             </div>
         </section>
 
-        <!-- Comparison / Pricing Section -->
+        <!-- Pricing & Comparison Section -->
         <section id="pricing" class="comparison-section">
             <h2>Why choose us?</h2>
             <div class="table-responsive">
