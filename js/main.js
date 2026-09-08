@@ -232,19 +232,49 @@
             });
         }
 
-        // Process Timeline Connector Progress
+        // Process Timeline Stagger Entry & Luminous Progress Stream
+        const stepItems = document.querySelectorAll('.timeline-step');
+        const processTimeline = document.querySelector('.process-timeline');
         const connector = document.getElementById('connector-fill');
-        if (connector && typeof ScrollTrigger !== 'undefined') {
+
+        if (stepItems.length > 0) {
+            gsap.from(stepItems, {
+                scrollTrigger: {
+                    trigger: '.process-timeline',
+                    start: 'top 85%',
+                    once: true,
+                },
+                duration: 0.75,
+                y: 35,
+                opacity: 0,
+                stagger: 0.15,
+                ease: 'power2.out',
+            });
+        }
+
+        if (connector && typeof ScrollTrigger !== 'undefined' && processTimeline) {
             ScrollTrigger.create({
-                trigger: '.process-timeline',
-                start: 'top 70%',
-                end: 'bottom 30%',
-                scrub: 1,
+                trigger: processTimeline,
+                start: 'top 75%',
+                end: 'bottom 40%',
+                scrub: 0.6,
                 onUpdate: self => {
+                    const progress = self.progress;
                     gsap.to(connector, {
-                        width: self.progress * 100 + '%',
-                        duration: 0.1,
+                        width: (progress * 100) + '%',
+                        duration: 0.08,
+                        ease: 'none'
                     });
+
+                    // Dynamic step milestone activation:
+                    // Step 01: illuminates when entering
+                    // Step 02: illuminates as stream arrives at center
+                    // Step 03: illuminates as stream completes at end
+                    if (stepItems.length >= 3) {
+                        stepItems[0].classList.toggle('step-active', progress >= 0.02);
+                        stepItems[1].classList.toggle('step-active', progress >= 0.46);
+                        stepItems[2].classList.toggle('step-active', progress >= 0.90);
+                    }
                 },
             });
         }

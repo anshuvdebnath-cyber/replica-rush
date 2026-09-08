@@ -628,88 +628,278 @@ button {
 }
 
 /* ==========================================================================
-   10. PROCESS TIMELINE
+   10. PROCESS TIMELINE (EQUAL-HEIGHT CARDS & GLOWING ENERGY PROGRESS STREAM)
    ========================================================================== */
 
-.process-timeline {
-    display: flex;
-    justify-content: space-between;
+.process-section {
+    padding: 100px 5%;
     position: relative;
-    margin-top: 80px;
-    padding-top: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
 }
 
+.section-header-center {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 55px;
+}
+
+.section-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    padding: 6px 16px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.section-header-center h2 {
+    font-size: clamp(2rem, 3.8vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.section-subtext {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.process-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    position: relative;
+    margin-top: 50px;
+    align-items: stretch;
+}
+
+/* Perfect alignment: Track connects exact center of Step 01 to exact center of Step 03 */
 .timeline-connector {
     position: absolute;
-    top: 52px; 
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: var(--color-border);
+    top: 26px; 
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 6px;
+    background: rgba(139, 92, 246, 0.16);
+    border-radius: 999px;
     z-index: 5;
+    overflow: visible;
+}
+
+.dark-mode .timeline-connector {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .timeline-connector-fill {
     height: 100%;
     width: 0%;
-    background: var(--ai-gradient);
+    background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 50%, #06b6d4 100%);
+    border-radius: 999px;
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.8), 0 0 28px rgba(6, 182, 212, 0.6);
+    position: relative;
+    transition: width 0.15s ease-out;
+}
+
+/* Glowing energy spark at the leading edge of the progress bar */
+.timeline-connector-fill::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8, 0 0 24px #818cf8;
+    z-index: 6;
 }
 
 .timeline-step {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     position: relative;
-    text-align: center;
-    padding: 0 10px;
-    z-index: 10; 
+    z-index: 10;
+    height: 100%;
+}
+
+.step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    cursor: pointer;
 }
 
 .step-number-wrapper {
-    width: 40px;
-    height: 40px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background-color: var(--color-primary);
-    color: white;
-    font-weight: 700;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-text-light);
+    font-weight: 800;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px;
-    border: 3px solid var(--color-bg-body); 
-    position: relative; 
-    top: -24px;
+    border: 2px solid rgba(139, 92, 246, 0.25);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
+.dark-mode .step-number-wrapper {
+    background: #111827;
+    border-color: rgba(167, 139, 250, 0.3);
+    color: #9ca3af;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.step-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-light);
+    margin-top: 8px;
+    transition: color 0.3s ease;
+}
+
+/* Active State for Step Circles when progress stream reaches them */
+.timeline-step.step-active .step-number-wrapper {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.8), 0 0 12px #38bdf8;
+    transform: scale(1.12);
+}
+
+.timeline-step.step-active .step-label {
+    color: var(--color-primary);
+}
+
+/* Perfectly Aligned, Equal-Height Step Cards */
 .step-card {
-    background-color: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid var(--color-border);
+    padding: 32px 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     text-align: left;
-    min-height: 200px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .dark-mode .step-card {
-    background-color: rgba(22, 27, 34, 0.84);
-    border-color: rgba(55, 65, 81, 0.8);
+    background: rgba(22, 27, 34, 0.86);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+
+.timeline-step.step-active .step-card {
+    border-color: var(--color-primary);
+    box-shadow: 0 14px 36px rgba(139, 92, 246, 0.16);
 }
 
 .step-card:hover {
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 42px rgba(139, 92, 246, 0.24);
+    border-color: var(--color-primary);
+}
+
+.step-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.step-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(99, 102, 241, 0.22));
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.step-card:hover .step-icon-box {
+    transform: scale(1.1);
+}
+
+.step-phase-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.step-card h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
 }
 
 .step-card p {
     color: var(--color-text-light);
     font-size: 0.95rem;
+    line-height: 1.62;
+    margin-bottom: 24px;
+    flex-grow: 1;
 }
 
-.step-icon-box {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    line-height: 1;
+/* Deliverable pills at bottom of cards */
+.step-deliverables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+.deliv-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    background: rgba(139, 92, 246, 0.06);
+    border: 1px solid rgba(139, 92, 246, 0.14);
+    padding: 3px 10px;
+    border-radius: 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.step-card:hover .deliv-tag {
+    color: var(--color-primary);
+    background: rgba(139, 92, 246, 0.12);
 }
 
 /* ==========================================================================
@@ -941,22 +1131,16 @@ button {
     }
 
     .process-timeline {
-        flex-direction: column;
-        gap: 30px;
+        grid-template-columns: 1fr;
+        gap: 36px;
     }
 
     .timeline-connector {
         display: none;
     }
 
-    .step-number-wrapper {
-        margin: 0 0 12px;
-        top: 0;
-    }
-
     .timeline-step {
-        text-align: left;
-        padding: 0;
+        width: 100%;
     }
 
     .footer-links {
